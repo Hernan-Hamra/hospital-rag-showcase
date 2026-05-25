@@ -6,6 +6,24 @@ Built for a pediatric hospital group in Argentina. Three progressive scenarios �
 
 ---
 
+## 🤖 Live demo · Scenario 2
+
+**👉 [t.me/aicontrol_hospital_bot](https://t.me/aicontrol_hospital_bot)**
+
+The Scenario 2 module is live as a Telegram bot. Try it:
+
+```
+ambulatorio ensalud
+guardia asi
+coseguros iosfa
+```
+
+Insurance providers: ENSALUD, ASI, IOSFA. The bot understands natural-language synonyms used by admin staff (`turno`, `urgencia`, `cama`, etc.).
+
+Supervisor commands with PIN-protected governance: temporarily block an insurance provider in real time when there's a payment issue, suspended agreement, or capacity limit.
+
+---
+
 ## Problem
 
 Hospital administrative staff (front desk, billing, insurance) face:
@@ -24,7 +42,7 @@ A conversational assistant with **three progressive scenarios**, each tuned to a
 | Scenario | Mode | RAG | LLM | Memory | Use case |
 |---|---|---|---|---|---|
 | **Scenario 1** | Consultation | ChromaDB | Groq (cloud) | No | "What documents are needed for X insurance?" |
-| **Scenario 2** | SQL Bot | No | No | No | "Find patient record by ID" — direct DB query |
+| **Scenario 2** | Telegram Bot | No | No | No | Conversational admission queries + PIN-protected supervisor governance ([live demo](https://t.me/aicontrol_hospital_bot)) |
 | **Scenario 3** | Agent | ChromaDB | Groq (cloud) | Yes | Multi-turn flows: enrollment walkthroughs, exception handling |
 
 The user doesn't pick the scenario — the system routes automatically based on the query type.
@@ -76,10 +94,17 @@ The user doesn't pick the scenario — the system routes automatically based on 
 
 ## Results
 
-- **Three working scenarios** deployed and testable.
+- **Scenario 2 deployed live** on DigitalOcean (Docker, SQLite, polling). Available 24/7 for evaluation at [t.me/aicontrol_hospital_bot](https://t.me/aicontrol_hospital_bot).
+- **Three working scenarios** built and testable.
 - **`pytest.ini`** configured — full test suite for each scenario.
 - **Modular architecture**: scenarios can be added, swapped, or deprecated independently.
 - **Minimal LLM cost** per query (Groq pricing + local Chroma = near-zero marginal cost).
+
+---
+
+## Try Scenario 2 yourself
+
+Open Telegram and search for **@aicontrol_hospital_bot** or click [here](https://t.me/aicontrol_hospital_bot). Send `/start` to see the welcome screen, then try any of the examples above.
 
 ---
 
